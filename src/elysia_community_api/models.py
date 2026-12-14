@@ -28,19 +28,30 @@ class ModelProvider(str, Enum):
 
 
 class SupportedModel(str, Enum):
-    """Supported AI models."""
+    """
+    Supported AI models.
+
+    Mirrors `NameOfModel` in the official spec (v2.0.0).
+    See architecture/spec.md and tests/fixtures/elysia_openapi.json.
+
+    Note: GPT_4O is listed in the API's own enum but rejected at runtime with
+    a 422 'model name is not a valid value'. It is kept here because the spec
+    is the source of truth; do not use it as a default.
+    """
     GPT_4O = "gpt-4o"
-    GPT_5 = "gpt-5"
-    GPT_5_MINI = "gpt-5-mini"
-    CLAUDE_3_7_SONNET_US = "us.anthropic.claude-3-7-sonnet-20250219-v1:0"
-    CLAUDE_3_7_SONNET_EU = "eu.anthropic.claude-3-7-sonnet-20250219-v1:0"
-    CLAUDE_SONNET_4_US = "us.anthropic.claude-sonnet-4-20250514-v1:0"
-    CLAUDE_SONNET_4_EU = "eu.anthropic.claude-sonnet-4-20250514-v1:0"
-    CLAUDE_SONNET_4_5_US = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
-    CLAUDE_SONNET_4_5_EU = "eu.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    GPT_5_4 = "gpt-5.4"
+    GPT_5_4_MINI = "gpt-5.4-mini"
     CLAUDE_SONNET_4_6_US = "us.anthropic.claude-sonnet-4-6"
     CLAUDE_SONNET_4_6_EU = "eu.anthropic.claude-sonnet-4-6"
-    DEEPSEEK_V4_FLASH = "DeepSeek-V4-Flash"
+    CLAUDE_SONNET_5_US = "us.anthropic.claude-sonnet-5"
+    CLAUDE_SONNET_5_EU = "eu.anthropic.claude-sonnet-5"
+    DEEPSEEK_V4_PRO = "DeepSeek-V4-Pro"
+
+
+class OutputType(str, Enum):
+    """Response format returned by the chat completion endpoint."""
+    MARKDOWN = "markdown"
+    HTML = "html"
 
 
 @dataclass
@@ -49,13 +60,13 @@ class ChatRequest:
     app_id: str
     query: str
     response_language: SupportedLanguage = field(default=SupportedLanguage.ENGLISH_US)
-    tokens: int = field(default=41974)
-    model: ModelProvider = field(default=ModelProvider.AZURE)
-    name_of_model: SupportedModel = field(default=SupportedModel.GPT_4O)
+    tokens: int = field(default=40960)
+    model: ModelProvider = field(default=ModelProvider.AWS)
+    name_of_model: SupportedModel = field(default=SupportedModel.CLAUDE_SONNET_5_EU)
     chat_session: Optional[str] = field(default=None)
     collection_name: str = field(default="content_vectorstore")
     sources: Optional[List[str]] = field(default=None)
-    output_type: str = field(default="markdown")
+    output_type: OutputType = field(default=OutputType.MARKDOWN)
     metadata: Optional[Dict[str, Any]] = field(default=None)
 
 

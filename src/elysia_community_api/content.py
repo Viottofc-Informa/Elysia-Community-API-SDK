@@ -2,7 +2,7 @@
 Content service module for Elysia Community API.
 """
 import logging
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from pathlib import Path
 
 import requests
@@ -247,3 +247,33 @@ class ContentService:
         logger.info(f"Ingestion started for file: {file_name}")
 
         return True
+
+    def get_widget_config(self, metadata: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Fetch the widget configuration for this app.
+
+        POST /v1/ai/content/widget/config/{app_id}
+
+        Args:
+            metadata: Widget initialisation metadata. Must contain a 'context'
+                key — the API requires it (WidgetInitMetadata.context).
+
+        Returns:
+            Dict[str, Any]: Widget configuration.
+
+        Raises:
+            requests.HTTPError: If API request fails
+        """
+        url = f"{self.base_url}/v1/ai/content/widget/config/{self.app_id}"
+
+        headers = {
+            **self.auth.get_auth_header(),
+            "Content-Type": "application/json"
+        }
+
+        logger.debug(f"Fetching widget config for app: {self.app_id}")
+
+        response = requests.post(url, headers=headers, json={"metadata": metadata})
+        response.raise_for_status()
+
+        return response.json()

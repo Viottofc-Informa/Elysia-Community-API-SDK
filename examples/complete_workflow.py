@@ -75,7 +75,7 @@ def main():
         query=query,
         collection_name=collection,
         response_language=SupportedLanguage.ENGLISH_US,
-        name_of_model=SupportedModel.GPT_4O,
+        name_of_model=SupportedModel.CLAUDE_SONNET_5_EU,
         metadata={"context": encrypted_filter}
     )
 

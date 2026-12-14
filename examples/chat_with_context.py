@@ -19,7 +19,7 @@ def main():
         query=query,
         sources=["climate_report_2025.pdf"],
         collection_name="environmental-reports",
-        name_of_model=SupportedModel.GPT_4O,
+        name_of_model=SupportedModel.CLAUDE_SONNET_5_EU,
         response_language=SupportedLanguage.ENGLISH_UK
     )
 

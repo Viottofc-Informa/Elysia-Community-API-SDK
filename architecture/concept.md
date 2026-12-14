@@ -8,7 +8,8 @@ tags:
   - api
   - sdk
   - python
-timestamp: '2026-08-26T12:00:00Z'
+generated: { by: "human:viottof", at: '2026-08-26T12:00:00Z' }
+status: stable
 ---
 
 ## Overview
@@ -18,7 +19,7 @@ This SDK provides a Pythonic interface to the Elysia Community API, enabling dev
 ## Purpose
 
 The Elysia Community API offers complete AI solutions through a single API:
-- Chat completions with multiple model support (GPT-4o, Claude, DeepSeek)
+- Chat completions with multiple model support (GPT-5.4, Claude Sonnet 4.6/5, DeepSeek-V4-Pro)
 - Document upload and ingestion for RAG (Retrieval Augmented Generation)
 - Context-aware queries based on uploaded knowledge bases
 

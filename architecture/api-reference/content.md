@@ -94,9 +94,30 @@ The ingestion process:
 | collection_name | Optional[str] | Target collection |
 | user_email | Optional[str] | Notification email |
 
+## ContentService.get_widget_config()
+
+Fetch the widget configuration for this app.
+
+```python
+config = client.content.get_widget_config(
+    metadata={"context": {"page": "home"}}
+)
+```
+
+### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| metadata | Dict[str, Any] | Widget initialisation metadata |
+
+`metadata` **must** contain a `context` key — the API's `WidgetInitMetadata`
+requires it. The SDK wraps your dict as `{"metadata": ...}`, so pass the inner
+value only.
+
 ## Endpoint Reference
 
 - Signed URL: `POST /v1/ai/content/url`
 - List Files: `GET /v1/ai/content/apps/{app_id}/files`
 - Delete Files: `POST /v1/ai/content/apps/{app_id}/delete/files`
+- Widget Config: `POST /v1/ai/content/widget/config/{app_id}`
 - Ingest: `POST /v1/ai-ingestion/process-documents`

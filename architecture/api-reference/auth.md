@@ -26,10 +26,16 @@ headers = auth.get_auth_header()
 
 ### 2. Request Parameters
 
+Sent as **query parameters** in the URL, not as a form body.
+
 | Field | Value |
 |-------|-------|
 | grant_type | client_credentials |
 | scope | iris.apis/ai |
+
+The header `Content-Type: application/x-www-form-urlencoded` is **required**.
+Omitting it returns `415` — regardless of whether the parameters are in the
+query string or the body.
 
 ### 3. Authentication
 

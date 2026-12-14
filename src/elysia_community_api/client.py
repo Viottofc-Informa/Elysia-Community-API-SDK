@@ -14,6 +14,8 @@ from .auth import CognitoAuth
 from .chat import ChatService
 from .content import ContentService
 from .utilities import UtilitiesService
+from .admin_brands import AdminBrandsService
+from .admin_widget import AdminWidgetService
 
 logger = logging.getLogger(__name__)
 
@@ -123,6 +125,16 @@ class ElysiaClient:
             base_url=self.base_url
         )
 
+        self._admin_brands = AdminBrandsService(
+            auth=self._auth,
+            base_url=self.base_url
+        )
+
+        self._admin_widget = AdminWidgetService(
+            auth=self._auth,
+            base_url=self.base_url
+        )
+
         logger.debug(f"ElysiaClient initialized for app: {self.app_id}")
 
     @property
@@ -144,6 +156,16 @@ class ElysiaClient:
     def utilities(self) -> UtilitiesService:
         """Get utilities service."""
         return self._utilities
+
+    @property
+    def admin_brands(self) -> AdminBrandsService:
+        """Get admin brands service (brands, inference config, node prompts)."""
+        return self._admin_brands
+
+    @property
+    def admin_widget(self) -> AdminWidgetService:
+        """Get admin widget service (features, branding, auth config)."""
+        return self._admin_widget
 
     def get_token(self) -> str:
         """

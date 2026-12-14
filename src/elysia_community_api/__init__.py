@@ -11,13 +11,15 @@ Example:
     print(response.answer)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .client import ElysiaClient
 from .auth import CognitoAuth
 from .chat import ChatService
 from .content import ContentService
 from .utilities import UtilitiesService
+from .admin_brands import AdminBrandsService
+from .admin_widget import AdminWidgetService
 from .models import (
     ChatRequest,
     ChatResponse,
@@ -28,6 +30,7 @@ from .models import (
     SupportedLanguage,
     ModelProvider,
     SupportedModel,
+    OutputType,
 )
 
 __all__ = [
@@ -36,6 +39,8 @@ __all__ = [
     "ChatService",
     "ContentService",
     "UtilitiesService",
+    "AdminBrandsService",
+    "AdminWidgetService",
     "ChatRequest",
     "ChatResponse",
     "ChatHistoryResponse",
@@ -45,4 +50,5 @@ __all__ = [
     "SupportedLanguage",
     "ModelProvider",
     "SupportedModel",
+    "OutputType",
 ]
